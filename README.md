@@ -14,18 +14,18 @@ A aplicação se conecta ao banco usando **um usuário comum**, coleta métricas
 - 🐍 Python 3.14  
 - 🗄️ Oracle Database  
 - 📦 Bibliotecas Python:
-  - `oracledb` (substituto moderno de cx_Oracle, não precisa de SYSDBA)  
+  - `oracledb`
   - `pandas`  
   - `matplotlib`  
-  - `openpyxl` (para gerar Excel)  
-  - `requests` (para envio de alertas via webhook)
+  - `openpyxl` 
+  - `requests`
 
 ---
 
 ## 🚀 Funcionalidades
 
-- Conexão direta com o Oracle Database com usuário comum.
-- Coleta automática das **10 consultas mais lentas** (`V$SQL`) ou conforme consulta personalizada.
+- Conexão direta com o Oracle Database.
+- Coleta automática das **10 consultas mais lentas** (`V$SQL`).
 - Cálculo do tempo médio por execução.
 - Geração de **gráficos de performance**.
 - Exportação de relatório em **Excel** (`monitoramento_oracle.xlsx`).
@@ -37,19 +37,15 @@ A aplicação se conecta ao banco usando **um usuário comum**, coleta métricas
 
 1. Clone este repositório:
 
-'''bash
 git clone https://github.com/seuusuario/oracle-query-monitor-python.git
 cd oracle-query-monitor-python
 
 2.Instale as dependências:
 
-bash
 python -m pip install -r requirements.txt
 
 
 3.Configure as credenciais do Oracle e o webhook no script monitor_oracle.py:
-
-python
 
 dsn = oracledb.makedsn("HOST", 1521, service_name="XEPDB1")
 conn = oracledb.connect(user="usuario", password="senha", dsn=dsn)
@@ -57,8 +53,6 @@ conn = oracledb.connect(user="usuario", password="senha", dsn=dsn)
 webhook_url = "https://webhook.site/SEU-UUID-AQUI"
 
 4.Execute o script:
-
-bash
 
 python monitor_oracle.py
 
