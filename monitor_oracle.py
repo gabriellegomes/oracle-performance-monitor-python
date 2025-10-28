@@ -6,6 +6,7 @@
 import oracledb
 import pandas as pd
 import matplotlib.pyplot as plt
+import requests
 
 # ==========================================
 # 1️⃣ Conexão com o Oracle
@@ -63,25 +64,47 @@ plt.tight_layout()
 plt.show()
 
 # ==========================================
-# 5️⃣ Alerta simples
+# 5️⃣ Envio de alertas via Webhook
 # ==========================================
-limite = 5  # segundos
-alertas = df[df['AVG_EXEC_TIME_S'] > limite]
+WEBHOOK_URL = "https://webhook.site/a95f9f78-2324-4c8d-a89b-79546d73880e"  # 🔗 Substitua pelo seu link
+LIMITE = 5  # segundos
+
+def enviar_alerta(sql_id, tempo):
+    """Função para enviar alerta via webhook (webhook.site, Teams, Slack, etc.)"""
+    mensagem = {
+        "text": f"🚨 Consulta lenta detectada!\nSQL_ID: {sql_id}\nTempo médio: {tempo:.2f} segundos"
+    }
+    try:
+        response = requests.post(WEBHOOK_URL, json=mensagem)
+        if response.status_code == 200:
+            print(f"✅ Alerta enviado com sucesso para SQL_ID {sql_id}")
+        else:
+            print(f"⚠️ Erro ao enviar alerta: código {response.status_code}")
+    except Exception as e:
+        print(f"❌ Falha ao enviar alerta: {e}")
+
+# ==========================================
+# 6️⃣ Verificação e envio de alertas
+# ==========================================
+alertas = df[df['AVG_EXEC_TIME_S'] > LIMITE]
 
 if not alertas.empty:
-    print("\n⚠️ Consultas com tempo médio acima de", limite, "segundos:")
+    print(f"\n⚠️ Consultas com tempo médio acima de {LIMITE} segundos:")
     print(alertas[['SQL_ID', 'AVG_EXEC_TIME_S']])
+
+    for _, row in alertas.iterrows():
+        enviar_alerta(row['SQL_ID'], row['AVG_EXEC_TIME_S'])
 else:
-    print("\n✅ Nenhuma consulta acima do limite de", limite, "segundos.")
+    print(f"\n✅ Nenhuma consulta acima do limite de {LIMITE} segundos.")
 
 # ==========================================
-# 6️⃣ Exportação opcional
+# 7️⃣ Exportação opcional
 # ==========================================
 df.to_excel("monitoramento_oracle.xlsx", index=False)
 print("\n📁 Relatório salvo em 'monitoramento_oracle.xlsx'.")
 
 # ==========================================
-# 7️⃣ Encerramento da conexão
+# 8️⃣ Encerramento da conexão
 # ==========================================
 conn.close()
 print("\n🔒 Conexão encerrada.")
