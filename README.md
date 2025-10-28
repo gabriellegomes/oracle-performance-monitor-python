@@ -37,7 +37,7 @@ A aplicação se conecta ao banco usando **um usuário comum**, coleta métricas
 
 1. Clone este repositório:
 
-bash
+'''bash
 git clone https://github.com/seuusuario/oracle-query-monitor-python.git
 cd oracle-query-monitor-python
 
