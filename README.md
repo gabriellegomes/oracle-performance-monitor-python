@@ -5,7 +5,7 @@
 Este projeto realiza o **monitoramento automático de performance de consultas SQL** no Oracle Database.  
 A aplicação se conecta ao banco usando um usuário comum, coleta métricas de tempo e consumo de recursos, identifica as consultas mais lentas e gera **relatórios, gráficos e alertas automáticos via webhook**.
 
-É uma solução prática para quem desejam acompanhar gargalos de performance sem depender de ferramentas pagas.
+É uma solução prática para quem deseja acompanhar gargalos de performance sem depender de ferramentas pagas.
 
 ---
 
@@ -40,9 +40,11 @@ A aplicação se conecta ao banco usando um usuário comum, coleta métricas de 
 git clone https://github.com/seuusuario/oracle-query-monitor-python.git
 cd oracle-query-monitor-python
 
+
 **2. Instale as dependências:**
 
 python -m pip install -r requirements.txt
+
 
 **3. Configure as credenciais do Oracle e o webhook no script monitor_oracle.py:**
 
@@ -50,6 +52,7 @@ dsn = oracledb.makedsn("HOST", 1521, service_name="XEPDB1")
 conn = oracledb.connect(user="usuario", password="senha", dsn=dsn)
 
 webhook_url = "https://webhook.site/SEU-UUID-AQUI"
+
 
 **4. Execute o script:**
 
@@ -76,3 +79,4 @@ b6usrg82hwsa3	1214	6.83
 Alerta enviado via webhook.
 
 Gráfico gerado: Top 10 Consultas Mais Lentas no Oracle.
+![alt text](image.png)
