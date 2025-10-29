@@ -14,11 +14,11 @@ A aplicação se conecta ao banco usando um usuário comum, coleta métricas de 
 - 🐍 Python 3.14  
 - 🗄️ Oracle Database  
 - 📦 Bibliotecas Python:
-  - `oracledb`
-  - `pandas`  
-  - `matplotlib`  
-  - `openpyxl` 
-  - `requests`
+  - `oracledb` Conecta o Python ao banco de dados Oracle e executa as consultas SQL.
+  - `pandas`  Realiza a leitura dos dados retornados do banco e organiza em tabelas (DataFrames) para análise.
+  - `matplotlib`  Gera gráficos, neste caso o gráfico com as consultas mais lentas.
+  - `openpyxl` Salva os dados em planilhas Excel (.xlsx).
+  - `requests` Envia mensagens HTTP para disparar alertas pelo webhook (como Teams,email e Slack).
 
 ---
 
@@ -33,7 +33,7 @@ A aplicação se conecta ao banco usando um usuário comum, coleta métricas de 
 
 ---
 
-## 🧩 Como usar
+## 🧩 Passo a passo
 
 **1. Clone este repositório:**
 
@@ -48,10 +48,10 @@ python -m pip install -r requirements.txt
 
 **3. Configure as credenciais do Oracle e o webhook no script monitor_oracle.py:**
 
-dsn = oracledb.makedsn("HOST", 1521, service_name="XEPDB1")
+dsn = oracledb.makedsn("HOST", 1521, service_name="seu_service_name")
 conn = oracledb.connect(user="usuario", password="senha", dsn=dsn)
 
-webhook_url = "https://webhook.site/SEU-UUID-AQUI"
+webhook_url = "https://webhook.site/seu-uuid"
 
 
 **4. Execute o script:**
@@ -79,4 +79,3 @@ b6usrg82hwsa3	1214	6.83
 Alerta enviado via webhook.
 
 Gráfico gerado: Top 10 Consultas Mais Lentas no Oracle.
-![alt text](image.png)
